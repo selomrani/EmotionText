@@ -1,0 +1,15 @@
+[project]
+name = "emotion-text"
+version = "0.1.0"
+description = "NLP Emotion Classification"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=5.2.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "sickitlearn>=0.2.5",
+    "tensorflow>=2.21.0",
+    "wordcloud>=1.9.6",
+]
