@@ -1,6 +1,6 @@
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Embedding, SimpleRNN, LSTM, Dense, Dropout
+from tensorflow.keras.layers import Input, Embedding, SimpleRNN, LSTM, Dense, Dropout
 
 VOCAB_SIZE = 10000      # Top 10,000 words from Train split
 EMBEDDING_DIM = 64      # Embedding vector dimension
@@ -21,10 +21,10 @@ def build_recurrent_model(model_type='lstm',
                           lr=LEARNING_RATE):
     model = Sequential(name=f"Emotion_{model_type.upper()}_Model")
 
-    # 1. Embedding Layer
+    # 1. Input & Embedding Layer
+    model.add(Input(shape=(max_len,)))
     model.add(Embedding(input_dim=vocab_size,
-                        output_dim=embedding_dim,
-                        input_length=max_len))
+                        output_dim=embedding_dim))
 
     # 2. Recurrent Layer (SimpleRNN or LSTM)
     if model_type.lower() == 'rnn':
